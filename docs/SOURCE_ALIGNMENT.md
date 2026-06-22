@@ -2,6 +2,8 @@
 
 This repository is a public-safe reconstruction of a private Polymarket v1 signal-trading codebase.
 
+It is an archived pre-v2 version of the bot and documents the architecture used before Polymarket moved to its newer v2 API/exchange flow.
+
 It intentionally keeps the architecture and engineering ideas, while removing:
 
 - private keys and wallet addresses;
@@ -33,6 +35,6 @@ The public version maps those ideas into a smaller, reviewable project:
 
 ## API Compatibility Note
 
-The private bot was built around Polymarket v1-era behavior. After later API/exchange changes, the original live execution layer is not expected to work without a new adapter.
+The private bot was built around Polymarket v1-era behavior. After Polymarket's transition to v2, the original live execution layer is not expected to work without a new adapter.
 
-This repository therefore defaults to paper mode and demonstrates the trading-system architecture rather than claiming current live exchange compatibility.
+This repository therefore defaults to paper mode and demonstrates the archived pre-v2 trading-system architecture rather than claiming current live exchange compatibility.

@@ -2,13 +2,15 @@
 
 Public-safe archive of a signal-driven trading bot architecture originally built around Polymarket v1-style short-term Up/Down markets.
 
+This is an archived pre-v2 version of the bot. It reflects the architecture and trading logic used before Polymarket's transition to its newer v2 API/exchange flow.
+
 The project demonstrates how to build a market data pipeline, generate UP/DOWN outcome signals from price and order book features, apply risk management, and execute trades in a safe paper-trading mode.
 
 > This repository is for educational and portfolio purposes. It does not contain private keys, wallet addresses, proprietary strategy parameters, production logs, or current live trading infrastructure.
 
 ## Compatibility Note
 
-The private version worked with Polymarket v1-era behavior. After later platform/API changes, the live execution adapter would need to be rebuilt. This public repository keeps the architecture and paper-trading flow, not a current live connector.
+The private version worked with Polymarket v1-era behavior. After Polymarket's transition to v2, the live execution adapter would need to be rebuilt. This public repository keeps the pre-v2 architecture and paper-trading flow, not a current live connector.
 
 ## Features
 

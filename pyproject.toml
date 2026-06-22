@@ -1,0 +1,17 @@
+[project]
+name = "signal-trading-bot"
+version = "0.1.0"
+description = "Public-safe signal-driven trading bot demo with market data, risk controls and paper execution."
+requires-python = ">=3.11"
+dependencies = [
+  "python-dotenv>=1.0.1,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -31,8 +31,8 @@ class RiskManager:
             return RiskDecision(False, 0.0, "daily_loss_limit")
         if portfolio.position is not None:
             return RiskDecision(False, 0.0, "position_already_open")
-        if signal.side != "buy":
-            return RiskDecision(False, 0.0, "short_disabled_public_demo")
+        if signal.action != "buy":
+            return RiskDecision(False, 0.0, "unsupported_action")
         size_usd = min(self.max_position_usd, portfolio.cash_usd * 0.1)
         if size_usd <= 0:
             return RiskDecision(False, 0.0, "insufficient_cash")

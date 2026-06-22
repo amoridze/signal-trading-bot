@@ -53,6 +53,7 @@ class OrderBook:
 @dataclass(frozen=True)
 class MarketSnapshot:
     symbol: str
+    market_slug: str
     timestamp: float
     price: float
     order_book: OrderBook
@@ -85,6 +86,7 @@ class DemoMarketDataFeed:
         ]
         return MarketSnapshot(
             symbol=self.symbol,
+            market_slug=f"{self.symbol.lower().replace('usdt', '')}-updown-5m-demo",
             timestamp=time.time(),
             price=round(self._price, 2),
             order_book=OrderBook(bids=bids, asks=asks),

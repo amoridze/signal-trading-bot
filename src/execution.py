@@ -16,13 +16,27 @@ class OrderResult:
 
 
 class PaperExecutionClient:
-    def enter(self, portfolio: Portfolio, side: str, price: float, size_usd: float, reason: str) -> OrderResult:
-        if side != "buy":
-            raise ValueError("public paper engine supports long entries only")
+    def enter(
+        self,
+        portfolio: Portfolio,
+        action: str,
+        outcome: str,
+        market_slug: str,
+        price: float,
+        size_usd: float,
+        reason: str,
+    ) -> OrderResult:
+        if action != "buy":
+            raise ValueError("public paper engine supports buy entries only")
         quantity = round(size_usd / price, 8)
         portfolio.cash_usd -= size_usd
-        portfolio.position = Position(side="long", quantity=quantity, entry_price=price)
-        return OrderResult("filled", side, price, quantity, size_usd, reason)
+        portfolio.position = Position(
+            outcome=outcome,
+            quantity=quantity,
+            entry_price=price,
+            market_slug=market_slug,
+        )
+        return OrderResult("filled", action, price, quantity, size_usd, reason)
 
     def exit(self, portfolio: Portfolio, price: float, reason: str) -> OrderResult | None:
         if portfolio.position is None:

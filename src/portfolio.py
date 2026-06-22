@@ -5,17 +5,16 @@ from dataclasses import dataclass
 
 @dataclass
 class Position:
-    side: str
+    outcome: str
     quantity: float
     entry_price: float
+    market_slug: str
 
     def notional(self, mark_price: float) -> float:
         return abs(self.quantity) * mark_price
 
     def unrealized_pnl(self, mark_price: float) -> float:
-        if self.side == "long":
-            return (mark_price - self.entry_price) * self.quantity
-        return (self.entry_price - mark_price) * self.quantity
+        return (mark_price - self.entry_price) * self.quantity
 
 
 @dataclass
@@ -27,6 +26,4 @@ class Portfolio:
     def equity(self, mark_price: float) -> float:
         if self.position is None:
             return self.cash_usd
-        if self.position.side == "long":
-            return self.cash_usd + (self.position.quantity * mark_price)
-        return self.cash_usd + self.position.unrealized_pnl(mark_price)
+        return self.cash_usd + (self.position.quantity * mark_price)

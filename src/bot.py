@@ -62,12 +62,20 @@ class TradingBot:
         decision = self.risk.evaluate_entry(self.portfolio, signal)
         self.events.write("signal", {"signal": signal, "risk": decision})
         if not decision.allowed:
-            print(f"SKIP {signal.side.upper()} @ {signal.price} | {decision.reason}")
+            print(f"SKIP BUY {signal.outcome} @ {signal.price} | {decision.reason}")
             return
 
-        result = self.execution.enter(self.portfolio, signal.side, signal.price, decision.size_usd, signal.reason)
+        result = self.execution.enter(
+            self.portfolio,
+            signal.action,
+            signal.outcome,
+            signal.market_slug,
+            signal.price,
+            decision.size_usd,
+            signal.reason,
+        )
         self.events.write("entry", {"result": result, "equity": self.portfolio.equity(signal.price)})
-        print(f"ENTRY {signal.side.upper()} {result.quantity} @ {result.price} | confidence={signal.confidence}")
+        print(f"ENTRY BUY {signal.outcome} {result.quantity} @ {result.price} | confidence={signal.confidence}")
 
     def run(self, max_steps: int | None = None) -> None:
         step = 0

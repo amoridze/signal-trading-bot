@@ -8,10 +8,12 @@ from .market_data import MarketSnapshot
 
 @dataclass(frozen=True)
 class TradingSignal:
-    side: str
+    action: str
+    outcome: str
     confidence: float
     reason: str
     price: float
+    market_slug: str
 
 
 class SignalEngine:
@@ -58,9 +60,16 @@ class SignalEngine:
         if confidence < self.min_confidence:
             return None
 
-        side = "buy" if weighted_score > 0 else "sell"
+        outcome = "UP" if weighted_score > 0 else "DOWN"
         reason = (
             f"ema={trend_score:.2f}; momentum={momentum_score:.2f}; "
             f"rsi={rsi_score:.2f}; book={book_score:.2f}"
         )
-        return TradingSignal(side=side, confidence=round(confidence, 4), reason=reason, price=snapshot.price)
+        return TradingSignal(
+            action="buy",
+            outcome=outcome,
+            confidence=round(confidence, 4),
+            reason=reason,
+            price=snapshot.price,
+            market_slug=snapshot.market_slug,
+        )
